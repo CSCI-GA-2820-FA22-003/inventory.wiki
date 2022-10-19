@@ -11,6 +11,12 @@
 - created_at: datetime
 - updated_at: datetime
 ```
+
+## Running and testing instructions
+
+Start the server with the command line `flask run` is the project source directory.
+Use the Postman collection [here](https://drive.google.com/file/d/1wSYoq8DPg0hr0spHzS9AxRHpN-LQKhzt/view?usp=sharing) to test the application.
+
 ## Endpoints
 
 ### `POST /inventory-record`
