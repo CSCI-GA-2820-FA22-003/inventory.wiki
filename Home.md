@@ -2,12 +2,12 @@
 
 ## Schema
 ```
-- product_id: int
+- product_id: int: pk
 - name: str
-- condition: enum {"new", "refurbished", "return"}
-- quantity: int
-- reorder_quantity: int
-- restock_level: int
+- condition: enum {"new", "refurbished", "return"}: pk (default: new)
+- quantity: int (default: 0)
+- reorder_quantity: int (default: 0)
+- restock_level: int (default: 0)
 - created_at: datetime
 - updated_at: datetime
 ```
