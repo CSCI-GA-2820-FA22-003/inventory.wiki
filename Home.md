@@ -48,7 +48,7 @@ Created record
     "restock_level": 3
 }
 ```
-#### Error codes handled
+The created record is returned in the response.
 
 ### `GET /inventory-records/{product_id}`
 
@@ -72,9 +72,7 @@ Created record
     "restock_level": 3
 }
 ```
-The record that matches the keys `product_id` and `condition` is returned.
-
-#### Error codes handled
+The record that matches the keys `product_id` and `condition` is returned in the response.
 
 ### `GET /inventory-records`
 
@@ -93,13 +91,42 @@ List all inventory records.
     }
 ]
 ```
-#### Error codes handled
+The list of inventory records is returned in the response.
 
-### `/update`
+### `PUT /inventory-records/{product_id}`
+
+Update an inventory record.
+
+#### Request
+```
+{
+    "product_id": 2,
+    "condition": "new",
+    "quantity": 2,
+    "reorder_quantity": 1,
+    "restock_level": 3
+}
+```
+Find an inventory record by `product_id` and `condition`. The fields `quantity`, `reorder_quantity`, `restock_level` and `name` are updateable and optional.
+
+#### Response
+```
+{
+    "product_id": 2,
+    "condition": "new",
+    "name": "laptop",
+    "quantity": 2,
+    "reorder_quantity": 1,
+    "restock_level": 3
+}
+```
+Update the fields of existing record with the passed values. Return the updated record in the response.
+
 ### `DELETE /inventory-records/{product_id}`
 
 Delete inventory record.
 
+#### Request
 ```
 {
     "product_id": 2,
@@ -118,7 +145,4 @@ Delete inventory record.
     "restock_level": 3
 }
 ```
-The record that matches the keys `product_id` and `condition` is returned.
-
-#### Error codes handled
-
+The record that matches the keys `product_id` and `condition` is returned in the response.
